@@ -18,13 +18,28 @@ triangle = """
 04 62 98 27 23 09 70 98 73 93 38 53 60 04 23
 """
 
-tri = [ i for i in triangle.strip().splitlines() ]
-
+tri = [
+    [int(x) for x in line.split()]
+    for line in triangle.strip().splitlines()
+]
+#
+# tri = [ i for i in triangle.strip().splitlines() ]
+#
 print(tri)
 
 sum = 0
 
 for _ in tri:
-    sum += int(_[-1])
+    if len( _ ) > 1:
+        sum += _[ -2 ]
+    else:
+        sum += _[-1]
 
+#
+# for _ in tri:
+#     if len( _ ) > 2:
+#         sum += int(_[-4] + _[-3])
+#     else:
+#         sum += int( _[-2] + _[-1])
+#
 print( sum )
